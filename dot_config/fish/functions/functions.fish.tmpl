@@ -119,6 +119,8 @@ function gwb
 
     set -l BRANCH_NAME $argv[1]
 
+    git fetch
+
     # resolve the main worktree so nested calls don't produce repo_branch1_branch2
     set -l CURRENT_REPO (git worktree list --porcelain | head -n 1 | string replace 'worktree ' '')
     set -l WORKTREE_PATH "$CURRENT_REPO"_(string replace -a '/' '-' $BRANCH_NAME)

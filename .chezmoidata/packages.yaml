@@ -73,7 +73,6 @@ packages:
       - pkief.material-icon-theme
       - redhat.vscode-yaml
     vscodium:
-      - anthropic.claude-code
       - eamodio.gitlens
       - esbenp.prettier-vscode
       - dbaeumer.vscode-eslint
