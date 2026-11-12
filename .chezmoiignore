@@ -1,3 +1,6 @@
 {{ if ne .chezmoi.os "darwin" }}
 Library/Application Support/Cursor
 {{ end }}
+{{ if not (stat (joinPath .chezmoi.homeDir "code/oneid/.git")) }}
+code/oneid
+{{ end }}

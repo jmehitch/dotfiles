@@ -1,0 +1,21 @@
+#!/bin/sh
+# Rejects commits whose message attributes the change to Claude. Managed by
+# chezmoi; shared by every oneid worktree via the common .git/hooks.
+
+msg_file="$1"
+
+# Ignore comment lines and anything below the `git commit -v` scissors line.
+body=$(sed -e '/^# -\{24\} >8 -\{24\}$/,$d' -e '/^#/d' "$msg_file")
+
+pattern='co-authored-by:.*(claude|anthropic)'
+pattern="$pattern|generated (with|by) .*claude"
+pattern="$pattern|noreply@anthropic\.com"
+pattern="$pattern|claude\.(ai|com)/code"
+
+matches=$(printf '%s\n' "$body" | grep -inE "$pattern")
+[ -z "$matches" ] && exit 0
+
+echo "commit-msg: Claude attribution is not allowed in oneid commits:" >&2
+printf '%s\n' "$matches" | sed 's/^/  line /' >&2
+echo "Remove the attribution and commit again." >&2
+exit 1
