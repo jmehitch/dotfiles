@@ -73,7 +73,7 @@ style = 'blue'
 symbol = '⛴️ '
 contexts = [
   {context_pattern = '.*prod.*', style = 'red', context_alias = 'GKE prod', symbol = '🚨 '},
-  {context_pattern = '.*development_europe-west2.*', style = 'green', context_alias = 'GKE dev - primary'},
+  {context_pattern = '.*development$', style = 'green', context_alias = 'GKE dev - primary'},
   {context_pattern = '.*development_europe-west1.*', style = 'green', context_alias = 'GKE dev - secondary'},
   {context_pattern = '.*lab.*', style = 'cyan', context_alias = 'GKE lab'},
   {context_pattern = '.*internal.*', style = 'yellow', context_alias = 'GKE internal'},
