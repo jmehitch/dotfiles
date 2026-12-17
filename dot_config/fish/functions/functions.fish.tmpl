@@ -128,7 +128,8 @@ function gwb
     if git show-ref --verify --quiet "refs/heads/$BRANCH_NAME"; or git show-ref --verify --quiet "refs/remotes/origin/$BRANCH_NAME"
         git worktree add "$WORKTREE_PATH" "$BRANCH_NAME"; or return $status
     else
-        git worktree add -b "$BRANCH_NAME" "$WORKTREE_PATH"; or return $status
+        # branch from origin/main, not HEAD, so local commits never carry over
+        git worktree add --no-track -b "$BRANCH_NAME" "$WORKTREE_PATH" origin/main; or return $status
     end
 
     cd "$WORKTREE_PATH"
